@@ -660,7 +660,8 @@ public:
 
   // Decrement the destination count for each non-empty source region in the
   // range [beg_region, region(region_align_up(end_addr))).  If the destination
-  // count for a region goes to 0 and it needs to be filled, enqueue it.
+  // count for a region goes to 0 and it needs to be filled, enqueue it, or
+  // copy back the shadow region.
   static void decrement_destination_counts(ParCompactionManager* cm,
                                            SpaceId src_space_id,
                                            size_t beg_region,

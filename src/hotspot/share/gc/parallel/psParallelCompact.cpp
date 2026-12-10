@@ -1930,7 +1930,7 @@ void PSParallelCompact::decrement_destination_counts(ParCompactionManager* cm,
       if (cur->try_mark_normal()) {
         cm->push_region(sd.region(cur));
       } else if (cur->try_complete_filled_shadow()) {
-        // Try to copy the content of the shadow region back to its corresponding
+        // Copy the content of the filled shadow region back to its corresponding
         // heap region if the shadow region is filled. Otherwise, the GC thread
         // fills the shadow region will copy the data back (see
         // MoveAndUpdateShadowClosure::complete_region).
@@ -2220,9 +2220,10 @@ bool PSParallelCompact::try_claim_unavailable_region(ParCompactionManager* cm, s
 }
 
 // The shadow region is an optimization to address region dependencies in full GC. The basic
-// idea is making more regions available by temporally storing their live objects in empty
-// shadow regions to resolve dependencies between them and the destination regions. Therefore,
-// GC threads need not wait destination regions to be available before processing sources.
+// idea is making more regions available by temporarily storing the live objects for a destination
+// region in empty shadow regions to resolve dependencies between source regions and the
+// destination region. Therefore, GC threads need not wait for a destination region to be available
+// before processing sources.
 //
 // A typical workflow would be:
 // After draining its own stack and failing to steal from others, a GC worker would pick an
